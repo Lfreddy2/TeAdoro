@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #fdfcfb, #e2d1c3);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Contenedor principal con diseño horizontal */
+.contenedor {
+  display: flex;
+  align-items: center;         
+  justify-content: center;     
+  gap: 40px;                   
+  padding: 40px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Ramo protagonista */
+.ramo {
+  position: relative;
+  width: 500px;       /* Aumentado desde 400px */
+  height: 500px;      /* Aumentado desde 400px */
+  overflow: visible;  /* Permite que sobresalga si es necesario */
+}
+
+/* Imagen animada desde la izquierda */
+.flor {
+  position: absolute;
+  left: -700px;       /* Ajustado para compensar el nuevo tamaño */
+  top: 0;
+  width: 500px;       /* Aumentado desde 400px */
+  animation: entregarRamo 3.5s ease-out forwards;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.3));
+  transform-origin: center;
+}
+
+/* Animación que simula entrega desde la izquierda */
+@keyframes entregarRamo {
+  0% {
+    transform: scale(0.5) rotate(-10deg);
+    opacity: 0;
+  }
+  50% {
+    left: 100px;
+    transform: scale(1.2) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    left: 50px;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Texto al lado del ramo con animación retardada */
+.mensaje {
+  max-width: 400px;
+  color: #6d4c41;
+  font-size: 26px;
+  text-align: left;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecerTexto 2s ease-out forwards;
+  animation-delay: 3.5s;
+}
+
+/* Animación de entrada suave */
+@keyframes aparecerTexto {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flores animadas cayendo */
+.florCaida {
+  position: absolute;
+  top: -40px;
+  width: 30px;
+  height: auto;
+  animation: caerFlor 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Animación de caída con giro y escala */
+@keyframes caerFlor {
+  0% {
+    top: -40px;
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+  }
+  100% {
+    top: 100vh;
+    opacity: 0;
+    transform: rotate(360deg) scale(0.8);  }
+  }
